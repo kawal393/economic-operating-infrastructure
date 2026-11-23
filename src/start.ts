@@ -29,9 +29,8 @@ const csrfMiddleware = createCsrfMiddleware({
 // leakage and unrequested device access are refused at the edge for every route.
 const SECURITY_HEADERS: Record<string, string> = {
   "x-content-type-options": "nosniff",
-  "x-frame-options": "SAMEORIGIN",
   "referrer-policy": "strict-origin-when-cross-origin",
-  "cross-origin-opener-policy": "same-origin",
+  "cross-origin-opener-policy": "same-origin-allow-popups",
   "permissions-policy":
     "camera=(), geolocation=(), payment=(), usb=(), interest-cohort=(), microphone=(self)",
   "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
