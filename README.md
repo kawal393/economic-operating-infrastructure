@@ -93,4 +93,4 @@ npm run dev
 ## Stack
 
 TanStack Start (React 19, Vite 8), Tailwind CSS v4, PostgreSQL backend,
-Ed25519 / ML-DSA-65 / LMS sealing, OpenTimestamps anchoring.
+sealing with SHA-256 + Ed25519 + ML-DSA-65 + LMS-W4-SHA256 over an RFC 6962 Merkle root (APEX PSI ledger), OpenTimestamps anchoring.
