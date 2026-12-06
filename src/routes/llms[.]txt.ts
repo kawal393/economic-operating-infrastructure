@@ -16,6 +16,12 @@ The one honest sentence about everything here: **integrity proven, truth not
 verified.** A seal proves bytes have not changed since a moment in time. It
 never proves the bytes are true.
 
+## Canonical seal
+
+Records sealed into the APEX PSI ledger are sealed with SHA-256 + Ed25519 +
+ML-DSA-65 + LMS-W4-SHA256 over an RFC 6962 Merkle root. Canonical protocol
+and public verifier: https://ai-governance-standard.com/verify
+
 ## What this platform is not
 
 - It is not a nation, state, government or sovereign entity. It confers no
