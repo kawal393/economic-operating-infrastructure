@@ -346,7 +346,7 @@ export function SiteFooter() {
         <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <p className="text-sovereign text-base font-semibold tracking-tight">{FOOTER_CREED}</p>
           <p className="font-mono text-xs text-muted-foreground">
-            Ed25519 · ML-DSA-65 · LMS · SHA-256 · OpenTimestamps
+            SHA-256 + Ed25519 + ML-DSA-65 + LMS-W4-SHA256 · RFC 6962 Merkle root · APEX PSI ledger · OpenTimestamps
           </p>
         </div>
       </div>
