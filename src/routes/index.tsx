@@ -461,7 +461,7 @@ const BENEFIT_GROUPS = [
     points: [
       "Transparent but neutral — the system does not favour anyone",
       "Publicly auditable — anyone can check the math",
-      "Future-ready — post-quantum secure, built for coming decades",
+      "Future-ready — sealed with SHA-256 + Ed25519 + ML-DSA-65 + LMS-W4-SHA256 over an RFC 6962 Merkle root, in the APEX PSI ledger",
       "If not this implementation — another can be built the same way",
     ],
   },
