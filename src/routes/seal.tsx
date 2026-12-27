@@ -37,7 +37,7 @@ export const Route = createFileRoute("/seal")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/seal" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/seal" }],
   }),
   component: SealPage,
 });

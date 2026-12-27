@@ -43,10 +43,10 @@ export const Route = createFileRoute("/charter")({
           "A Charter is only written once — but it can be updated forever. Every version sealed, anchored and independently verifiable.",
       },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "/charter" },
+      { property: "og:url", content: "https://sovereign-ai.services/charter" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/charter" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/charter" }],
   }),
   component: ConstitutionPage,
 });

@@ -26,10 +26,10 @@ export const Route = createFileRoute("/amendments")({
           "Open amendment proposals, a fourteen-day deliberation window, and a permanent record of every failure.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/amendments" },
+      { property: "og:url", content: "https://sovereign-ai.services/amendments" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/amendments" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/amendments" }],
   }),
   component: AmendmentsPage,
 });

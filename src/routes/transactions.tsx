@@ -17,10 +17,10 @@ export const Route = createFileRoute("/transactions")({
         content: "Nothing is charged on this platform. The public ledger is the record of record.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/transactions" },
+      { property: "og:url", content: "https://sovereign-ai.services/transactions" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/transactions" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/transactions" }],
   }),
   component: TransactionsPage,
 });

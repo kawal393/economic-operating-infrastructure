@@ -6,6 +6,58 @@ const TITLE = "Sovereign AI Services — The Global Verification Layer";
 const DESCRIPTION =
   "One common standard. Local control. Global verification. We record what happened — we do not decide what is true. Open to all, run by each, anchored for everyone.";
 
+const SITE = "https://sovereign-ai.services";
+
+// Plain facts for search engines and AI assistants: who operates the site and
+// what it does. No figures here — every number on the site is fetched live.
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "Sovereign AI Services",
+      url: `${SITE}/`,
+      description:
+        "A commercial software platform for sealing and verifying records in the AI economy. Not a government, regulator or financial institution.",
+      parentOrganization: {
+        "@type": "Organization",
+        name: "Apex Intelligence Empire",
+        taxID: "ABN 71 672 237 795",
+        address: { "@type": "PostalAddress", addressRegion: "Victoria", addressCountry: "AU" },
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "Sovereign AI Services",
+      description: DESCRIPTION,
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${SITE}/#app`,
+      name: "Sovereign AI Services",
+      url: `${SITE}/`,
+      applicationCategory: "SecurityApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      description:
+        "Seal a tamper-evident, dated record of a file or AI output, anchor it to Bitcoin and verify it independently. No account or API key. Built on the APEX PSI protocol. Proof of integrity is not proof of truth or legality.",
+      featureList: [
+        "Seal records in the browser",
+        "Verify records without an account",
+        "Public append-only ledger",
+        "Offline verifier",
+        "Bitcoin timestamp anchoring",
+      ],
+      isBasedOn: "https://ai-governance-standard.com",
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+  ],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -14,10 +66,13 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://sovereign-ai.services/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(STRUCTURED_DATA) }],
   }),
   component: HomePage,
 });

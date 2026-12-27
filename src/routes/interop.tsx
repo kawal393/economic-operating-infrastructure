@@ -25,7 +25,7 @@ export const Route = createFileRoute("/interop")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/interop" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/interop" }],
   }),
   component: InteropPage,
 });

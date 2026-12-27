@@ -104,10 +104,10 @@ export const Route = createFileRoute("/pricing")({
         content: "No plans, no tiers, no subscriptions, no charges. The platform is free to use.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/pricing" },
+      { property: "og:url", content: "https://sovereign-ai.services/pricing" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/pricing" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/pricing" }],
   }),
   component: PricingPage,
 });

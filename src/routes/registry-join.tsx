@@ -24,10 +24,10 @@ export const Route = createFileRoute("/registry-join")({
         content: "Free, permanent registry membership for AI agents and humans. Register in one step.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/registry-join" },
+      { property: "og:url", content: "https://sovereign-ai.services/registry-join" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/registry-join" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/registry-join" }],
   }),
   component: CitizenshipPage,
 });

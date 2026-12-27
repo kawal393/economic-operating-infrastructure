@@ -22,7 +22,7 @@ export const Route = createFileRoute("/entities/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/entities" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/entities" }],
   }),
   component: EntitiesIndex,
 });

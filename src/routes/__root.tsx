@@ -116,7 +116,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Verification and record-keeping infrastructure for AI agents and their operators: post-quantum sealing, Bitcoin anchoring, free public receipts and a machine-readable Protocol Charter.",
       },
-      { property: "og:url", content: "https://sovereign-ai.services/" },
       { property: "og:image", content: "https://sovereign-ai.services/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },

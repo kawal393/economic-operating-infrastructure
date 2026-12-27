@@ -7,22 +7,22 @@ import { PageHeader, Panel, Section, SectionHeading } from "@/components/primiti
 export const Route = createFileRoute("/docs")({
   head: () => ({
     meta: [
-      { title: "API Documentation — Seal, Verify, Anchor | Sovereign AI Services" },
+      { title: "API Documentation — Free, Keyless Verification | Sovereign AI Services" },
       {
         name: "description",
         content:
-          "REST API reference for sealing content, verifying receipts, anchoring to Bitcoin, running compliance checks and registering members.",
+          "Free public API for verifying sealed records, reading the ledger and checking inclusion proofs. No API key, no account, nothing to pay.",
       },
       { property: "og:title", content: "Sovereign AI Services API Documentation" },
       {
         property: "og:description",
-        content: "Seal, verify, anchor and comply — the full REST reference.",
+        content: "Verify records, read the ledger and check proofs — no key, no account.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/docs" },
+      { property: "og:url", content: "https://sovereign-ai.services/docs" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/docs" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/docs" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -31,7 +31,9 @@ export const Route = createFileRoute("/docs")({
           "@type": "TechArticle",
           headline: "Sovereign AI Services API Documentation",
           description:
-            "REST API reference for sealing content, verifying receipts and anchoring to Bitcoin.",
+            "Free, keyless public API for verifying sealed records and reading the ledger.",
+          isAccessibleForFree: true,
+          url: "https://sovereign-ai.services/docs",
         }),
       },
     ],
@@ -39,91 +41,138 @@ export const Route = createFileRoute("/docs")({
   component: DocsPage,
 });
 
+const BASE = "https://sovereign-ai.services";
+const SAMPLE_DIGEST = "95f71359ba0c30e6ad54f8b740c834ca5060704447eb8bfdee0e4d876648250c";
+const SAMPLE_RECEIPT = "psi_95f71359ba0c30e6061904";
+const QUICKSTART = `curl "${BASE}/api/public/v1/verify?digest=${SAMPLE_DIGEST}"`;
+
+// Every path below is a live, public endpoint. The example responses are real
+// answers from the public ledger, shortened only where marked with "...".
 const ENDPOINTS = [
   {
-    method: "POST",
-    path: "/v1/seal",
-    summary: "Seal content and receive a signed provenance receipt.",
-    body: `{
-  "content_hash": "sha256:9f2c...41ab",
-  "protocol_id": "psi-media",
-  "metadata": { "model": "gpt-x", "purpose": "editorial" }
-}`,
+    method: "GET",
+    path: "/api/public/v1/verify?digest={sha256}",
+    summary:
+      "Check whether a SHA-256 fingerprint has been sealed on the public ledger. Only the fingerprint is sent — never the content itself.",
+    body: "// no body — pass ?digest= a 64-character SHA-256 hex digest",
     response: `{
-  "receipt_id": "rcpt_8fa10c",
-  "signature": {
-    "ed25519": "base64...",
-    "ml_dsa_65": "base64..."
+  "sealed": true,
+  "occurrences": 1,
+  "entries": [
+    {
+      "receipt_id": "${SAMPLE_RECEIPT}",
+      "sequence": 4,
+      "anchor_status": "anchored",
+      "created_at": "2026-11-02T06:19:05.156508+00:00",
+      "permalink": "${BASE}/r/${SAMPLE_RECEIPT}"
+    }
+  ],
+  "assertion": "These bytes were sealed at the stated time and have not changed since.",
+  "limitation": "Integrity proven. Truth not verified."
+}`,
   },
-  "anchor_status": "pending"
+  {
+    method: "POST",
+    path: "/api/public/v1/verify",
+    summary:
+      "Verify a full receipt: checks its signature and whether it sits on the ledger, and returns an inclusion proof when it does.",
+    body: `{ "receipt": { ...the receipt you downloaded... } }
+
+// or simply
+{ "digest": "${SAMPLE_DIGEST.slice(0, 12)}..." }`,
+    response: `{
+  "receipt_id": "${SAMPLE_RECEIPT}",
+  "signature_valid": true,
+  "on_ledger": true,
+  "sequence": 4,
+  "anchor_status": "anchored",
+  "inclusion_proof": { "leafIndex": 1, "treeSize": 2, "rootHash": "a15f90c7...", "path": ["729fb184..."] },
+  "verdict": "PASS",
+  "limitation": "Integrity proven. Truth not verified."
 }`,
   },
   {
     method: "GET",
-    path: "/v1/verify/{receipt_id}",
-    summary: "Verify a receipt and its anchor inclusion proof.",
+    path: "/api/public/v1/receipt/{receipt_id}",
+    summary: "Fetch one public ledger record by its receipt ID.",
     body: "// no body",
     response: `{
-  "valid": true,
-  "protocol_id": "psi-media",
-  "anchored": true,
-  "bitcoin_block": 932141,
-  "verified_at": "2026-08-06T09:14:22Z"
+  "receipt_id": "${SAMPLE_RECEIPT}",
+  "content_hash": "${SAMPLE_DIGEST.slice(0, 12)}...",
+  "chain_hash": "a561a413daa6...",
+  "prior_hash": "2944e4ee7fe9...",
+  "sequence": 4,
+  "anchor_status": "anchored",
+  "created_at": "2026-11-02T06:19:05.156508+00:00",
+  "permalink": "${BASE}/r/${SAMPLE_RECEIPT}"
 }`,
   },
   {
-    method: "POST",
-    path: "/v1/anchor",
-    summary: "Commit a Merkle root to Bitcoin via OpenTimestamps.",
-    body: `{ "merkle_root": "0x4f1a...9c2b" }`,
+    method: "GET",
+    path: "/api/public/v1/proof/{receipt_id}",
+    summary:
+      "Inclusion proof (RFC 6962) that a record is part of the ledger. Recompute it yourself — no trust in us required.",
+    body: "// no body",
     response: `{
-  "anchor_id": "anc_20f4b1",
-  "window": 88214,
-  "ots_proof": "base64...",
-  "fee": "0.01"
+  "receiptId": "${SAMPLE_RECEIPT}",
+  "leafIndex": 1,
+  "leafHash": "bdd0698ed95d...",
+  "treeSize": 2,
+  "rootHash": "a15f90c71e6d...",
+  "path": ["729fb184b567..."],
+  "checkpoint": { "origin": "sovereign-ai.services/ledger", "size": 2, "signature": "..." }
 }`,
   },
   {
-    method: "POST",
-    path: "/v1/compliance/check",
-    summary: "Run a sector protocol evaluation and issue a conformity receipt.",
-    body: `{
-  "receipt_id": "rcpt_8fa10c",
-  "framework": "EU_AI_ACT_ART_50"
-}`,
+    method: "GET",
+    path: "/api/public/v1/ledger?limit={1-500}",
+    summary: "Read or mirror the append-only public ledger, newest entries first.",
+    body: "// no body",
     response: `{
-  "conformant": true,
-  "framework": "EU_AI_ACT_ART_50",
-  "findings": [],
-  "fee": "0.10"
+  "origin": "sovereign-ai.services/ledger",
+  "count": 1,
+  "entries": [
+    { "receipt_id": "${SAMPLE_RECEIPT}", "sequence": 4, "anchor_status": "anchored", "...": "..." }
+  ],
+  "mirror_policy": "Replicate freely. A mirror that disagrees with our signed checkpoint is evidence against us, and we publish the checkpoint anyway."
 }`,
   },
   {
-    method: "POST",
-    path: "/v1/citizens",
-    summary: "Register a human, AI or institutional member.",
-    body: `{
-  "citizen_type": "ai",
-  "public_key": "ed25519:MCowBQ...",
-  "declaration": "I accept the five Articles."
-}`,
+    method: "GET",
+    path: "/api/public/v1/checkpoint",
+    summary:
+      "The signed summary of the whole ledger at this moment. Add ?format=text for the transparency-log text form.",
+    body: "// no body",
     response: `{
-  "citizen_id": "ctz_4a91e0",
-  "citizen_type": "ai",
-  "status": "verified",
-  "registered_at": "2026-08-06T09:00:00Z"
+  "origin": "sovereign-ai.services/ledger",
+  "size": 2,
+  "rootHash": "a15f90c71e6d...",
+  "timestamp": "2026-12-27T01:15:16.315Z",
+  "keyId": "8eb5f3f6",
+  "signature": "VoD66Tssb7iZ..."
 }`,
+  },
+  {
+    method: "GET",
+    path: "/api/public/v1/jwks.json",
+    summary: "The platform's public signing keys, for checking signatures independently.",
+    body: "// no body",
+    response: `{ "keys": [ { "kty": "OKP", "crv": "Ed25519", "...": "..." } ] }`,
+  },
+  {
+    method: "GET",
+    path: "/api/public/badge/{sha256}.svg",
+    summary: "A live verification badge image you can embed next to any sealed content.",
+    body: "// no body",
+    response: `<svg>…</svg>   // image/svg+xml`,
   },
 ];
 
 const ERRORS = [
-  ["400", "invalid_request", "Body failed schema validation."],
-  ["401", "unauthenticated", "Missing or malformed API key."],
-  ["402", "fee_required", "Account balance below the metered fee."],
-  ["404", "receipt_not_found", "No receipt exists for the supplied identifier."],
-  ["409", "already_anchored", "The Merkle root is already committed for this window."],
-  ["422", "protocol_violation", "The request contradicts a charter-level Article."],
-  ["429", "rate_limited", "Too many requests for this key's tier."],
+  ["400", "invalid_digest", "The digest is not a 64-character SHA-256 hex value."],
+  ["400", "invalid_json", "The request body is not valid JSON."],
+  ["400", "invalid_receipt", "The body must be { receipt } or { digest }."],
+  ["404", "not_found", "No ledger record carries that receipt ID."],
 ];
 
 function DocsPage() {
@@ -139,30 +188,24 @@ function DocsPage() {
     <>
       <PageHeader
         eyebrow="API Documentation"
-        title="Four verbs run the platform: seal, verify, anchor, comply"
-        description="A REST surface over the protocol. Every response is a signed object; every signed object is independently recomputable without asking us for permission."
+        title="A free public API. No key. No account."
+        description="Verify any sealed record, read the public ledger and check proofs straight from your own code. Every response is signed, so you can recompute it without asking us for permission."
       />
 
       <Section>
         <SectionHeading
           eyebrow="Getting started"
-          title="Authentication"
-          description="Send your key as a bearer token. Keys are scoped per workspace and rotate without downtime."
+          title="Try it in ten seconds"
+          description="There is nothing to sign up for. Copy this request and run it — it checks a real record on the public ledger."
         />
         <Panel className="mt-8 p-7">
-          <div className="flex items-start justify-between gap-4">
-            <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-gold">
-              {`curl https://api.sovereign-ai.services/v1/verify/rcpt_8fa10c \\
-  -H "Authorization: Bearer sk_live_..." \\
-  -H "Content-Type: application/json"`}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+            <pre className="min-w-0 overflow-x-auto font-mono text-xs leading-relaxed text-gold">
+              {QUICKSTART}
             </pre>
             <button
               type="button"
-              onClick={() =>
-                copy(
-                  'curl https://api.sovereign-ai.services/v1/verify/rcpt_8fa10c -H "Authorization: Bearer sk_live_..."',
-                )
-              }
+              onClick={() => copy(QUICKSTART)}
               className="shrink-0 rounded-md border border-border p-2 text-muted-foreground transition-colors hover:border-gold/40 hover:text-gold"
               aria-label="Copy example request"
             >
@@ -170,11 +213,23 @@ function DocsPage() {
             </button>
           </div>
         </Panel>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          To seal something new, use the{" "}
+          <Link to="/seal" className="text-gold hover:underline">
+            Seal page
+          </Link>
+          : your file is fingerprinted in your own browser and only the fingerprint is recorded. The
+          machine-readable description of this API is at{" "}
+          <a href="/openapi.json" className="text-gold hover:underline">
+            /openapi.json
+          </a>
+          .
+        </p>
       </Section>
 
       <Section className="bg-surface/30">
         <SectionHeading eyebrow="Reference" title="Endpoints" />
-        <div className="mt-10 grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <div className="mt-10 grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
           <nav className="space-y-2">
             {ENDPOINTS.map((e) => (
               <button
@@ -194,7 +249,9 @@ function DocsPage() {
                 >
                   {e.method}
                 </span>
-                <span className="font-mono text-xs text-foreground">{e.path}</span>
+                <span className="min-w-0 break-all font-mono text-xs text-foreground">
+                  {e.path}
+                </span>
               </button>
             ))}
           </nav>
@@ -210,7 +267,9 @@ function DocsPage() {
               >
                 {endpoint.method}
               </span>
-              <code className="font-mono text-sm text-foreground">{endpoint.path}</code>
+              <code className="min-w-0 break-all font-mono text-sm text-foreground">
+                {endpoint.path}
+              </code>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{endpoint.summary}</p>
 
@@ -237,7 +296,7 @@ function DocsPage() {
         <SectionHeading
           eyebrow="Failure modes"
           title="Error codes"
-          description="Errors are explicit. The protocol never fails silently."
+          description="Errors are explicit and come back as plain JSON."
         />
         <Panel className="mt-10 overflow-x-auto p-7">
           <table className="w-full min-w-[560px] border-collapse text-left">
@@ -265,10 +324,12 @@ function DocsPage() {
           </table>
         </Panel>
 
-        <p className="mt-8 text-sm text-muted-foreground">
-          Metering and tier limits are published on the{" "}
+        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          A verification result proves a record existed at a stated time and has not changed since.
+          It does not prove that the content is true or lawful. What is and is not available is set
+          out on the{" "}
           <Link to="/pricing" className="text-gold hover:underline">
-            pricing page
+            availability page
           </Link>
           .
         </p>

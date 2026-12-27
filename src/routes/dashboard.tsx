@@ -26,10 +26,10 @@ export const Route = createFileRoute("/dashboard")({
           "Member record, live ledger entries and the amendment window, read from the public record.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/dashboard" },
+      { property: "og:url", content: "https://sovereign-ai.services/dashboard" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/dashboard" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/dashboard" }],
   }),
   component: DashboardPage,
 });

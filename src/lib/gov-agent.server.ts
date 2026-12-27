@@ -166,7 +166,7 @@ async function recordAction(input: {
       session_id: input.sessionId || null,
       user_id: input.userId,
       tool: input.tool,
-      input: input.args as unknown as Json,
+      input: input.args as unknown as NonNullable<Json>,
       status: input.status,
       summary: input.summary.slice(0, 400),
       requires_approval: input.requiresApproval,

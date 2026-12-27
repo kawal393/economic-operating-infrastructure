@@ -20,10 +20,10 @@ export const Route = createFileRoute("/registry/")({
         content: "Every workspace deployed on the protocol, with its Charter hash.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/registry" },
+      { property: "og:url", content: "https://sovereign-ai.services/registry" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/registry" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/registry" }],
   }),
   component: RegistryPage,
 });

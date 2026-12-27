@@ -26,10 +26,10 @@ export const Route = createFileRoute("/integrations")({
           "Public read endpoints for the ledger, receipts and verification keys. No account, no key and no permission required to read the record.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/integrations" },
+      { property: "og:url", content: "https://sovereign-ai.services/integrations" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/integrations" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/integrations" }],
   }),
   component: IntegrationsPage,
 });

@@ -26,10 +26,10 @@ export const Route = createFileRoute("/deploy")({
           "Seal a workspace charter, publish the receipt, submit it for Bitcoin anchoring and list it in the public registry. Nothing is deployed to any chain.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/deploy" },
+      { property: "og:url", content: "https://sovereign-ai.services/deploy" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/deploy" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/deploy" }],
   }),
   component: DeployPage,
 });

@@ -34,7 +34,7 @@ export const Route = createFileRoute("/entities/$slug")({
         { property: "og:type", content: "profile" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: `/entities/${loaderData?.entity.slug ?? ""}` }],
+      links: [{ rel: "canonical", href: `https://sovereign-ai.services/entities/${loaderData?.entity.slug ?? ""}` }],
     };
   },
   errorComponent: () => (

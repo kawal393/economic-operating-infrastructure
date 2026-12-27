@@ -17,10 +17,10 @@ export const Route = createFileRoute("/contracts")({
         content: "A published interface design. No contract deployed. No transaction is sent.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/contracts" },
+      { property: "og:url", content: "https://sovereign-ai.services/contracts" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/contracts" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/contracts" }],
   }),
   component: ContractsPage,
 });

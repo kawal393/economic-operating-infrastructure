@@ -26,7 +26,7 @@ export const Route = createFileRoute("/transparency")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/transparency" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/transparency" }],
   }),
   component: TransparencyPage,
 });

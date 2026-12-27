@@ -21,10 +21,10 @@ export const Route = createFileRoute("/mcp")({
           "Five tools: seal, verify, anchor, cite, audit. Runnable from source; not published to a registry.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/mcp" },
+      { property: "og:url", content: "https://sovereign-ai.services/mcp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/mcp" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/mcp" }],
   }),
   component: McpPage,
 });

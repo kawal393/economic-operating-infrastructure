@@ -18,10 +18,10 @@ export const Route = createFileRoute("/architecture")({
         content: "Six organs. Separated powers. Each bounded by what it can prove.",
       },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "/architecture" },
+      { property: "og:url", content: "https://sovereign-ai.services/architecture" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/architecture" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/architecture" }],
   }),
   component: GovernmentPage,
 });

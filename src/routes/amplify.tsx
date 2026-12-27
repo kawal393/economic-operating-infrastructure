@@ -24,10 +24,10 @@ export const Route = createFileRoute("/amplify")({
           "Badges, feeds, permalinks, registry pages and ready-to-publish articles — the self-expanding surface of the protocol.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/amplify" },
+      { property: "og:url", content: "https://sovereign-ai.services/amplify" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/amplify" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/amplify" }],
   }),
   component: AmplifyPage,
 });

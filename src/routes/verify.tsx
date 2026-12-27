@@ -34,7 +34,7 @@ export const Route = createFileRoute("/verify")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/verify" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/verify" }],
   }),
   component: VerifyPage,
 });

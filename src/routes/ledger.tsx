@@ -24,7 +24,7 @@ export const Route = createFileRoute("/ledger")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/ledger" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/ledger" }],
   }),
   validateSearch: z.object({ digest: z.string().optional() }),
   component: LedgerPage,

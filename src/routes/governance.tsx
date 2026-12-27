@@ -16,10 +16,10 @@ export const Route = createFileRoute("/governance")({
         content: "Amendment stages, thresholds and specimen proposals. The live record is at /amendments: currently empty — version 1 stands unamended.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/governance" },
+      { property: "og:url", content: "https://sovereign-ai.services/governance" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/governance" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/governance" }],
   }),
   component: GovernancePage,
 });

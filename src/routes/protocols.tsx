@@ -24,10 +24,10 @@ export const Route = createFileRoute("/protocols")({
           "Five Articles in force as published text. Twenty-one domains named, none yet specified.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/protocols" },
+      { property: "og:url", content: "https://sovereign-ai.services/protocols" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/protocols" }],
+    links: [{ rel: "canonical", href: "https://sovereign-ai.services/protocols" }],
   }),
   component: ProtocolsPage,
 });
