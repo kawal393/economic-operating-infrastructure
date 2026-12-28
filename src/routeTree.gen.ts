@@ -54,6 +54,7 @@ import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as VerificationLayerRouteImport } from './routes/verification-layer'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as DotwellKnownDidDotjsonRouteImport } from './routes/[.]well-known.did[.]json'
+import { Route as DotwellKnownMcpDotjsonRouteImport } from './routes/[.]well-known.mcp[.]json'
 import { Route as DotwellKnownSovereignAiDotjsonRouteImport } from './routes/[.]well-known.sovereign-ai[.]json'
 import { Route as EntitiesIndexRouteImport } from './routes/entities.index'
 import { Route as EntitiesSlugRouteImport } from './routes/entities.$slug'
@@ -294,6 +295,11 @@ const DotwellKnownDidDotjsonRoute = DotwellKnownDidDotjsonRouteImport.update({
   path: '/.well-known/did.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownMcpDotjsonRoute = DotwellKnownMcpDotjsonRouteImport.update({
+  id: '/.well-known/mcp.json',
+  path: '/.well-known/mcp.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotwellKnownSovereignAiDotjsonRoute =
   DotwellKnownSovereignAiDotjsonRouteImport.update({
     id: '/.well-known/sovereign-ai.json',
@@ -414,6 +420,7 @@ export interface FileRoutesByFullPath {
   '/verification-layer': typeof VerificationLayerRoute
   '/verify': typeof VerifyRoute
   '/.well-known/did.json': typeof DotwellKnownDidDotjsonRoute
+  '/.well-known/mcp.json': typeof DotwellKnownMcpDotjsonRoute
   '/.well-known/sovereign-ai.json': typeof DotwellKnownSovereignAiDotjsonRoute
   '/entities/$slug': typeof EntitiesSlugRoute
   '/r/$receiptId': typeof RReceiptIdRoute
@@ -475,6 +482,7 @@ export interface FileRoutesByTo {
   '/verification-layer': typeof VerificationLayerRoute
   '/verify': typeof VerifyRoute
   '/.well-known/did.json': typeof DotwellKnownDidDotjsonRoute
+  '/.well-known/mcp.json': typeof DotwellKnownMcpDotjsonRoute
   '/.well-known/sovereign-ai.json': typeof DotwellKnownSovereignAiDotjsonRoute
   '/entities/$slug': typeof EntitiesSlugRoute
   '/r/$receiptId': typeof RReceiptIdRoute
@@ -537,6 +545,7 @@ export interface FileRoutesById {
   '/verification-layer': typeof VerificationLayerRoute
   '/verify': typeof VerifyRoute
   '/.well-known/did.json': typeof DotwellKnownDidDotjsonRoute
+  '/.well-known/mcp.json': typeof DotwellKnownMcpDotjsonRoute
   '/.well-known/sovereign-ai.json': typeof DotwellKnownSovereignAiDotjsonRoute
   '/entities/$slug': typeof EntitiesSlugRoute
   '/r/$receiptId': typeof RReceiptIdRoute
@@ -600,6 +609,7 @@ export interface FileRouteTypes {
     | '/verification-layer'
     | '/verify'
     | '/.well-known/did.json'
+    | '/.well-known/mcp.json'
     | '/.well-known/sovereign-ai.json'
     | '/entities/$slug'
     | '/r/$receiptId'
@@ -661,6 +671,7 @@ export interface FileRouteTypes {
     | '/verification-layer'
     | '/verify'
     | '/.well-known/did.json'
+    | '/.well-known/mcp.json'
     | '/.well-known/sovereign-ai.json'
     | '/entities/$slug'
     | '/r/$receiptId'
@@ -722,6 +733,7 @@ export interface FileRouteTypes {
     | '/verification-layer'
     | '/verify'
     | '/.well-known/did.json'
+    | '/.well-known/mcp.json'
     | '/.well-known/sovereign-ai.json'
     | '/entities/$slug'
     | '/r/$receiptId'
@@ -784,6 +796,7 @@ export interface RootRouteChildren {
   VerificationLayerRoute: typeof VerificationLayerRoute
   VerifyRoute: typeof VerifyRoute
   DotwellKnownDidDotjsonRoute: typeof DotwellKnownDidDotjsonRoute
+  DotwellKnownMcpDotjsonRoute: typeof DotwellKnownMcpDotjsonRoute
   DotwellKnownSovereignAiDotjsonRoute: typeof DotwellKnownSovereignAiDotjsonRoute
   EntitiesSlugRoute: typeof EntitiesSlugRoute
   RReceiptIdRoute: typeof RReceiptIdRoute
@@ -1117,6 +1130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotwellKnownDidDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/mcp.json': {
+      id: '/.well-known/mcp.json'
+      path: '/.well-known/mcp.json'
+      fullPath: '/.well-known/mcp.json'
+      preLoaderRoute: typeof DotwellKnownMcpDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.well-known/sovereign-ai.json': {
       id: '/.well-known/sovereign-ai.json'
       path: '/.well-known/sovereign-ai.json'
@@ -1264,6 +1284,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerificationLayerRoute: VerificationLayerRoute,
   VerifyRoute: VerifyRoute,
   DotwellKnownDidDotjsonRoute: DotwellKnownDidDotjsonRoute,
+  DotwellKnownMcpDotjsonRoute: DotwellKnownMcpDotjsonRoute,
   DotwellKnownSovereignAiDotjsonRoute: DotwellKnownSovereignAiDotjsonRoute,
   EntitiesSlugRoute: EntitiesSlugRoute,
   RReceiptIdRoute: RReceiptIdRoute,
